@@ -385,24 +385,21 @@ class Individual(object):
         return chromosomes_remapped, chromosomes_not_remapped
 
     def _complement_bases(self, genotype):
-        if pd.isnull(genotype):
-            return np.nan
-
-        complement = ''
-
-        for base in list(genotype):
-            if base == 'A':
-                complement += 'T'
-            elif base == 'G':
-                complement += 'C'
-            elif base == 'C':
-                complement += 'G'
-            elif base == 'T':
-                complement += 'A'
+        """TODO: Implement this function"""
+        if pd.isna(genotype) or genotype == '':
+            return genotype
+    
+        complement_map = {'A': 'T', 'T': 'A', 'C': 'G', 'G': 'C'}
+    
+        result = ''
+        for base in str(genotype):
+            if base in complement_map:
+                result += complement_map[base]
             else:
-                complement += base
-
-        return complement
+                # Keep non-standard characters as-is (like 'D', 'I', etc.)
+                result += base
+    
+        return result
 
     def _add_snps(self, snps, discrepant_snp_positions_threshold, discrepant_genotypes_threshold):
         """ Add SNPs to this Individual.
