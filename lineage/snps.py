@@ -304,10 +304,7 @@ def detect_assembly(snps):
       http://www.ncbi.nlm.nih.gov/SNP/
     """
     def lookup_assembly_with_snp_pos(pos, s):
-        try:
-            return s.loc[s == pos].index[0]
-        except:
-            return None
+        pass
 
     assembly = None
 
